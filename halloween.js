@@ -30,12 +30,12 @@
 
   function renderBar(bar) {
     const t = copy[lang()];
-    const onCheckout = /checkout\.html$/.test(location.pathname);
+    const onCheckout = /\/checkout(\.html)?$/.test(location.pathname);
     bar.innerHTML =
       `<span>🎃 <span class="sw-long">${t.lead}</span><span class="sw-short">${t.short}</span></span>` +
       `<button type="button" class="sw-code" title="${t.copied}">SAPOWEEN</button>` +
       `<span class="sw-sep">·</span><span class="sw-long">${t.until}</span><span class="sw-short">${t.untilShort}</span>` +
-      (onCheckout ? "" : `<a class="sw-cta" href="checkout.html">${t.cta}</a>`) +
+      (onCheckout ? "" : `<a class="sw-cta" href="/checkout">${t.cta}</a>`) +
       `<button type="button" class="sw-close" aria-label="${t.close}">×</button>`;
     bar.querySelector(".sw-code").addEventListener("click", event => {
       const button = event.currentTarget;

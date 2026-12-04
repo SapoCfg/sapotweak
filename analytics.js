@@ -39,7 +39,7 @@
   document.addEventListener("click", event => {
     const link = event.target.closest("a");
     if (!link) return;
-    if (link.matches("a[href^='checkout.html']")) {
+    if (link.matches("a[href^='checkout.html'], a[href^='/checkout']")) {
       const url = new URL(link.href, window.location.href);
       const plan = ["monthly", "quarterly", "semiannual"].includes(url.searchParams.get("plan"))
         ? url.searchParams.get("plan") : "none";
