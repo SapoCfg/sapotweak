@@ -1,0 +1,216 @@
+<!doctype html><html lang="it"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://license.salvocan05.workers.dev https://cloudflareinsights.com; frame-src 'none'; worker-src 'none'; manifest-src 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="Kraven by SapoCfg: l'assistente vocale per gamer su Windows. In arrivo.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SapoTweak"><meta property="og:url" content="https://sapotweak.org/kraven.html"><meta property="og:title" content="Kraven | Coming soon"><meta property="og:description" content="L'assistente vocale per gamer di SapoCfg. Stay tuned.">
+<title>Kraven | Coming soon</title><link rel="icon" type="image/svg+xml" href="kraven-neon.png"><link rel="canonical" href="https://sapotweak.org/kraven.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #070708; --text: #f3f3f5; --muted: #9a9ba2; --line: rgba(255,255,255,.12); --display: "Barlow Condensed", sans-serif; --body: "Manrope", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: var(--body); }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  #cielo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+  .vignetta { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(0,0,0,.55) 75%, #000 100%); }
+  .shell { width: min(1420px, calc(100% - 40px)); margin: 0 auto; }
+  .topbar-wrap { position: sticky; top: 0; z-index: 10; padding: 16px 0 0; }
+  .topbar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 10px 12px 10px 18px; border: 1px solid var(--line); border-radius: 20px;
+    background: rgba(10,10,12,.72); backdrop-filter: blur(20px); box-shadow: 0 18px 60px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.05); }
+  .brand { display: inline-flex; align-items: center; gap: 11px; font: 800 19px/1 var(--display); letter-spacing: .14em; }
+  .brand img { width: 28px; height: 28px; filter: drop-shadow(0 0 12px rgba(255,255,255,.35)); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .language-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: #0e0d12; }
+  .language-switch button { min-width: 34px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #8e8a95;
+    font-size: 10px; font-weight: 800; letter-spacing: .08em; cursor: pointer; }
+  .language-switch button[aria-pressed="true"] { background: #e9e9ec; color: #0b0b0d; }
+
+  main { position: relative; z-index: 2; min-height: calc(100vh - 84px); display: grid; place-items: center; text-align: center; padding: 40px 0 90px; }
+  .logo { width: clamp(120px, 17vw, 200px); margin: 0 auto 22px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.6)); animation: galleggia 7s ease-in-out infinite; }
+  .logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+  @keyframes galleggia { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255,255,255,.04); color: #c9cacf; font: 700 12px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; }
+  .kicker i { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px #fff; animation: pulsa 1.8s ease-in-out infinite; }
+  @keyframes pulsa { 50% { opacity: .25; } }
+  h1 { margin: 22px 0 0; font: 900 clamp(84px, 16vw, 220px)/.82 var(--display); letter-spacing: .06em;
+    background: linear-gradient(180deg, #ffffff 0%, #d5d6db 45%, #7b7d85 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .presto { margin: 18px 0 0; font: 800 clamp(26px, 4vw, 46px)/1 var(--display); letter-spacing: .32em; text-transform: uppercase; color: #fff; }
+  .presto span { color: var(--muted); }
+  .presto span + span { color: #fff; }
+  .lead { max-width: 640px; margin: 22px auto 0; color: #b9bac0; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.65; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 820px; margin: 30px auto 0; }
+  .chips span { padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(12,12,14,.6); backdrop-filter: blur(8px);
+    color: #dedfe3; font: 700 13px/1 var(--body); letter-spacing: .04em; }
+  .chips span b { color: #fff; font-weight: 800; }
+  .azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+  .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.7); background: linear-gradient(135deg, #ffffff, #b9bbc1); color: #0b0b0d;
+    font: 800 13px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 12px 36px rgba(255,255,255,.12);
+    transition: transform .2s ease, box-shadow .2s ease; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(255,255,255,.2); }
+  .cta.secondary { background: rgba(255,255,255,.04); color: #fff; border-color: var(--line); box-shadow: none; }
+  .onda { display: flex; align-items: center; justify-content: center; gap: 4px; height: 34px; margin: 28px auto 0; }
+  .onda i { width: 3px; border-radius: 3px; background: linear-gradient(#fff, #8d8f96); animation: barra 1.6s ease-in-out infinite; }
+  @keyframes barra { 0%, 100% { height: 6px; opacity: .5; } 50% { height: 30px; opacity: 1; } }
+  footer { position: relative; z-index: 2; padding: 0 0 26px; color: #6f7077; font-size: 12px; text-align: center; letter-spacing: .06em; }
+  footer a { color: #9a9ba2; }
+  .entra > * { opacity: 0; transform: translateY(18px); animation: entra .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .entra > *:nth-child(2) { animation-delay: .12s; } .entra > *:nth-child(3) { animation-delay: .22s; } .entra > *:nth-child(4) { animation-delay: .32s; }
+  .entra > *:nth-child(5) { animation-delay: .42s; } .entra > *:nth-child(6) { animation-delay: .52s; } .entra > *:nth-child(7) { animation-delay: .62s; }
+  .entra > *:nth-child(8) { animation-delay: .72s; }
+  @keyframes entra { to { opacity: 1; transform: none; } }
+  @media (max-width: 620px) {
+    .shell { width: calc(100% - 24px); }
+    .topbar-wrap { padding-top: 8px; }
+    .topbar { padding-left: 12px; border-radius: 16px; }
+    .brand span { display: none; }
+    .language-switch button { min-width: 30px; padding: 0 6px; }
+    .presto { letter-spacing: .2em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo, .kicker i, .onda i { animation: none; }
+    .entra > * { animation: none; opacity: 1; transform: none; }
+  }
+</style><link rel="stylesheet" href="product-switch.css"><script src="product-switch.js" defer></script></head>
+<body data-analytics-page="kraven">
+<canvas id="cielo" aria-hidden="true"></canvas><div class="vignetta" aria-hidden="true"></div>
+<div class="topbar-wrap"><header class="topbar shell">
+  <a class="brand" href="kraven.html" aria-label="Kraven"><img src="kraven-neon.png" alt=""><span>KRAVEN</span></a>
+  <div class="nav-actions">
+    <nav class="product-switch" data-attivo="kraven" data-pagina="kraven" aria-label="SapoTweak o Kraven"><a class="ps-item" data-product="sapotweak" href="index.html"><img src="sapotweakpng.png" alt=""><span>SapoTweak</span></a><a class="ps-item" data-product="kraven" href="kraven.html" aria-current="page"><img src="kraven-neon.png" alt=""><span>Kraven</span></a><i class="ps-thumb" aria-hidden="true"></i></nav>
+    <div class="language-switch" role="group" aria-label="Lingua"><button type="button" data-language="it" aria-pressed="true">IT</button><button type="button" data-language="en" aria-pressed="false">EN</button><button type="button" data-language="es" aria-pressed="false">ES</button></div>
+  </div>
+</header></div>
+
+<main><div class="entra">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="109 66 900 900">
+      <defs>
+        <filter id="neon" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="7" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="26" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="miter" filter="url(#neon)">
+        <polygon points="300,150 458,150 388,728 226,884"/><polygon points="430,556 716,182 892,140 588,556"/><polygon points="470,612 632,612 872,892 702,858"/>
+      </g>
+    </svg>
+  </div>
+  <span class="kicker"><i></i><span data-t="kicker">Assistente vocale per gamer · by SapoCfg</span></span>
+  <h1>KRAVEN</h1>
+  <p class="presto"><span data-t="soon">Coming soon</span> · <span data-t="tuned">Stay tuned</span></p>
+  <div class="onda" aria-hidden="true"></div>
+  <p class="lead" data-t="lead">Il tuo PC risponde alla tua voce. Apri giochi, clippa, scrivi in chat e cambia risoluzione senza staccare le mani da mouse e tastiera.</p>
+  <div class="chips">
+    <span data-t="c1">"Kraven, apri Rob Run"</span><span data-t="c2">Spotify in background</span><span data-t="c3">Clip istantanee</span>
+    <span data-t="c4">Messaggi a voce</span><span data-t="c5">Stretched in un comando</span>
+  </div>
+  <div class="azioni"><a class="cta" href="https://discord.com/channels/1242031506029805651/1245172693989457930" rel="noopener" data-t="discord">Seguici su Discord</a><a class="cta secondary" href="index.html" data-t="back">Scopri SapoTweak</a></div>
+</div></main>
+<footer><p>© 2026 SapoCfg · <a href="terms.html" data-t="terms">Termini</a> · <a href="privacy.html">Privacy</a></p></footer>
+
+<script>
+(() => {
+  "use strict";
+  // ---------- testi IT / EN / ES (stessa lingua scelta sul resto del sito) ----------
+  const T = {
+    it: { kicker: "Assistente vocale per gamer · by SapoCfg", soon: "Coming soon", tuned: "Stay tuned",
+      lead: "Il tuo PC risponde alla tua voce. Apri giochi, clippa, scrivi in chat e cambia risoluzione senza staccare le mani da mouse e tastiera.",
+      c1: "\"Kraven, apri Rob Run\"", c2: "Spotify in background", c3: "Clip istantanee", c4: "Messaggi a voce", c5: "Stretched in un comando",
+      discord: "Seguici su Discord", back: "Scopri SapoTweak", terms: "Termini" },
+    en: { kicker: "Voice assistant for gamers · by SapoCfg", soon: "Coming soon", tuned: "Stay tuned",
+      lead: "Your PC answers to your voice. Launch games, clip, type in chat and change resolution without taking your hands off mouse and keyboard.",
+      c1: "\"Kraven, open Rob Run\"", c2: "Spotify in the background", c3: "Instant clips", c4: "Voice messages", c5: "Stretched in one command",
+      discord: "Follow us on Discord", back: "Discover SapoTweak", terms: "Terms" },
+    es: { kicker: "Asistente de voz para gamers · by SapoCfg", soon: "Coming soon", tuned: "Stay tuned",
+      lead: "Tu PC responde a tu voz. Abre juegos, haz clips, escribe en el chat y cambia la resolución sin soltar el ratón y el teclado.",
+      c1: "\"Kraven, abre Rob Run\"", c2: "Spotify en segundo plano", c3: "Clips al instante", c4: "Mensajes por voz", c5: "Stretched con un comando",
+      discord: "Síguenos en Discord", back: "Descubre SapoTweak", terms: "Términos" },
+  };
+  function lingua(l) {
+    if (!T[l]) l = "it";
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-t]").forEach((el) => { const v = T[l][el.dataset.t]; if (v) el.textContent = v; });
+    document.querySelectorAll(".language-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.language === l)));
+    try { localStorage.setItem("sapotweak-site-language", l); } catch (_) {}
+  }
+  let iniziale = "it";
+  try { iniziale = localStorage.getItem("sapotweak-site-language") || localStorage.getItem("sapotweak_site_lang") || ""; } catch (_) {}
+  if (!iniziale) iniziale = (navigator.language || "it").slice(0, 2);
+  lingua(iniziale);
+  document.querySelectorAll(".language-switch button").forEach((b) => b.addEventListener("click", () => lingua(b.dataset.language)));
+
+  // ---------- onda della voce ----------
+  const onda = document.querySelector(".onda");
+  for (let i = 0; i < 28; i++) {
+    const b = document.createElement("i");
+    b.style.animationDelay = (-(Math.sin(i * .7) * .8 + i * .06)).toFixed(2) + "s";
+    b.style.animationDuration = (1.2 + (i % 5) * .17).toFixed(2) + "s";
+    onda.appendChild(b);
+  }
+
+  // ---------- sfondo: nuvola di particelle 3D che ruota piano ----------
+  const cv = document.getElementById("cielo");
+  const cx = cv.getContext("2d");
+  const ridotto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = 1;
+  function misura() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = cv.width = Math.round(innerWidth * dpr); H = cv.height = Math.round(innerHeight * dpr);
+  }
+  misura(); addEventListener("resize", misura);
+  // filamenti: cammini morbidi nello spazio + polvere
+  let seme = 7;
+  const rnd = () => ((seme = (seme * 16807) % 2147483647) / 2147483647);
+  const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283 * v); };
+  const P = [];
+  function filamento(n, r, passo, luce) {
+    let p = [gauss() * r * .6, gauss() * r * .6, gauss() * r * .6], v = [gauss(), gauss(), gauss()];
+    for (let i = 0; i < n; i++) {
+      v = v.map((x, k) => x + gauss() * .28 - p[k] * .03 / r);
+      const m = Math.hypot(...v); v = v.map((x) => x / m);
+      p = p.map((x, k) => x + v[k] * passo);
+      P.push([p[0], p[1], p[2], luce * (.5 + .5 * rnd()), rnd() * 6.28]);
+    }
+  }
+  const mobile = innerWidth < 700;
+  for (let i = 0; i < (mobile ? 6 : 10); i++) filamento(140, .6, .014, .9);
+  for (let i = 0; i < (mobile ? 18 : 30); i++) filamento(50, .9, .035, .8);
+  for (let i = 0; i < (mobile ? 200 : 380); i++) {
+    const d = [gauss(), gauss(), gauss()], m = Math.hypot(...d), r = Math.pow(.3 + .7 * rnd(), .6);
+    P.push([d[0] / m * r * 1.1, d[1] / m * r * 1.1, d[2] / m * r * 1.1, .2 + .6 * rnd(), rnd() * 6.28]);
+  }
+  let ang = 0, tPrec = performance.now(), mouseX = 0, mouseY = 0, mx = 0, my = 0;
+  addEventListener("pointermove", (e) => { mouseX = e.clientX / innerWidth - .5; mouseY = e.clientY / innerHeight - .5; });
+  function disegna(now) {
+    const dt = Math.min(.05, (now - tPrec) / 1000); tPrec = now;
+    const t = now / 1000;
+    ang += dt * .07;
+    mx += (mouseX - mx) * .03; my += (mouseY - my) * .03;   // la "telecamera" segue il mouse piano piano
+    const a = ang + mx * .5, b = .32 + .1 * Math.sin(t * .13) + my * .35;
+    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+    cx.clearRect(0, 0, W, H);
+    cx.globalCompositeOperation = "lighter";
+    const scala = Math.min(W, H) * .52, ox = W / 2, oy = H * .47;
+    const resp = 1 + .025 * Math.sin(t * .5);
+    for (const q of P) {
+      const x0 = q[0] * resp, y0 = q[1] * resp, z0 = q[2] * resp;
+      const x = x0 * ca + z0 * sa; let z = -x0 * sa + z0 * ca;
+      const y = y0 * cb - z * sb; z = y0 * sb + z * cb;
+      const pr = 3.2 / (z + 3.6);
+      const px = ox + x * pr * scala, py = oy + y * pr * scala;
+      const prof = .35 + .65 * (1 - (z + 1) / 2);
+      const al = q[3] * prof * (.8 + .2 * Math.sin(t * .8 + q[4])) * .8;
+      const r = (1.1 + prof * 1.2) * dpr;
+      cx.fillStyle = `rgba(235,236,240,${al.toFixed(3)})`;
+      cx.fillRect(px - r / 2, py - r / 2, r, r);
+    }
+    cx.globalCompositeOperation = "source-over";
+    if (!ridotto) requestAnimationFrame(disegna);
+  }
+  requestAnimationFrame(disegna);
+})();
+</script>
+<script src="analytics.js" defer></script>
+</body></html>
