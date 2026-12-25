@@ -9,14 +9,14 @@
   <link rel="alternate" hreflang="it" href="https://sapotweak.org/fps-robrun">
   <link rel="alternate" hreflang="en" href="https://sapotweak.org/fps-robrun-en">
   <link rel="alternate" hreflang="x-default" href="https://sapotweak.org/fps-robrun-en">
-  <meta name="theme-color" content="#8b3dff">
+  <meta name="theme-color" content="#0d0d0e">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="SapoTweak">
   <meta property="og:url" content="https://sapotweak.org/fps-robrun-en">
   <meta property="og:title" content="Rob Run FPS Boost: Best Settings &amp; Stretched Res - 2026 Guide">
   <meta property="og:description" content="Graphics at minimum with the right values, stretched res, polling rate and the fake TikTok FPS fixes debunked.">
   <meta property="og:image" content="https://sapotweak.org/benchmarks/robrun-guida.jpg">
-  <link rel="icon" href="sapotweakpng.png">
+  <link rel="icon" href="sapotweakpng.png?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,14 +63,14 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090814;
-      --panel: rgba(22, 20, 40, 0.9);
-      --panel-2: rgba(139,108,255,.08);
+      --bg: #0d0d0d;
+      --panel: rgba(29, 29, 29, 0.9);
+      --panel-2: rgba(174, 174, 174,.08);
       --border: rgba(255,255,255,.08);
-      --text: #f5f1ff;
-      --muted: #c7c2d8;
-      --accent: #8b6cff;
-      --accent-2: #5b3df5;
+      --text: #f3f3f3;
+      --muted: #c5c5c5;
+      --accent: #aeaeae;
+      --accent-2: #939393;
       --game: #c8f53a;
       --bad: #ff5a6e;
     }
@@ -79,8 +79,8 @@
       margin: 0;
       font-family: "Segoe UI", Arial, sans-serif;
       background:
-        radial-gradient(circle at top, rgba(139,108,255,.18), transparent 30%),
-        linear-gradient(180deg, #0b0917 0%, #090814 100%);
+        radial-gradient(circle at top, rgba(174, 174, 174,.18), transparent 30%),
+        linear-gradient(180deg, #0f0f0f 0%, #0d0d0d 100%);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -90,7 +90,7 @@
     .brand { font-weight: 900; font-size: 24px; text-decoration: none; color: var(--text); }
     .brand span { color: var(--accent); }
     .top-actions { display: flex; gap: 8px; align-items: center; }
-    .lang { color: #a79fc3; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; }
+    .lang { color: #aaaaaa; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; }
     .btn {
       display: inline-block; text-decoration: none; color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -103,17 +103,17 @@
     }
     .kicker { color: var(--game); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
     h1 { margin: 6px 0 12px; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.15; }
-    h2 { margin: 36px 0 10px; font-size: 22px; color: #efe9ff; }
+    h2 { margin: 36px 0 10px; font-size: 22px; color: #ececec; }
     p, li { color: var(--muted); font-size: 16px; }
     li { margin-bottom: 6px; }
     strong { color: var(--text); }
     code { background: rgba(255,255,255,.07); padding: 1px 6px; border-radius: 6px; font-size: 14px; color: var(--text); word-break: break-all; }
-    .meta { color: #a79fc3; font-size: 14px; }
+    .meta { color: #aaaaaa; font-size: 14px; }
     .hero-img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); margin: 18px 0 6px; display: block; }
-    .caption { font-size: 13px; color: #a79fc3; margin: 0 0 8px; }
+    .caption { font-size: 13px; color: #aaaaaa; margin: 0 0 8px; }
     .toc { background: var(--panel-2); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px; margin: 22px 0; }
     .toc ol { margin: 6px 0 0; padding-left: 20px; }
-    .toc a { color: #cbbdff; text-decoration: none; }
+    .toc a { color: #d5d5d5; text-decoration: none; }
     .table-wrap { overflow-x: auto; margin: 12px 0; }
     table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 460px; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -127,11 +127,11 @@
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
     .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px; text-align: center; }
     .stat b { display: block; font-size: 24px; color: var(--game); }
-    .stat span { font-size: 13px; color: #a79fc3; }
+    .stat span { font-size: 13px; color: #aaaaaa; }
     .cta {
       margin-top: 40px; padding: 26px 24px; border-radius: 22px; text-align: center;
-      background: linear-gradient(135deg, rgba(139,108,255,.2), rgba(200,245,58,.1));
-      border: 1px solid rgba(139,108,255,.35);
+      background: linear-gradient(135deg, rgba(174, 174, 174,.2), rgba(200,245,58,.1));
+      border: 1px solid rgba(174, 174, 174,.35);
     }
     .cta h2 { margin-top: 0; }
     .cta .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
@@ -139,12 +139,12 @@
     summary { cursor: pointer; font-weight: 700; color: var(--text); }
     details p { margin: 8px 0 0; }
     .related { margin-top: 26px; }
-    .related a { color: #cbbdff; }
+    .related a { color: #d5d5d5; }
     footer { margin-top: 28px; text-align: center; font-size: 14px; }
-    footer a { color: #a79fc3; margin: 0 8px; }
+    footer a { color: #aaaaaa; margin: 0 8px; }
     @media (max-width: 560px) { .card { padding: 26px 18px; } .stats { grid-template-columns: 1fr; } }
   </style>
-<link rel="stylesheet" href="halloween.css"><script src="halloween.js" defer></script><link rel="stylesheet" href="christmas.css"><script src="christmas.js" defer></script><script>(()=>{const p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script></head>
+<link rel="stylesheet" href="fluido.css"><script src="fluido.js" defer></script><link rel="stylesheet" href="halloween.css"><script src="halloween.js" defer></script><script>(()=>{const p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script></head>
 <body>
   <div class="wrap">
     <div class="topbar">

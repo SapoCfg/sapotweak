@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="it"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://license.salvocan05.workers.dev https://cloudflareinsights.com; frame-src 'none'; worker-src 'none'; manifest-src 'self'; form-action 'self' https://buy.stripe.com; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta charset="UTF-8"><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SapoTweak - Licenza</title><link rel="icon" type="image/png" href="sapotweak.png?v=2"><style>
+<!DOCTYPE html><html lang="it"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://license.salvocan05.workers.dev https://cloudflareinsights.com; frame-src 'none'; worker-src 'none'; manifest-src 'self'; form-action 'self' https://buy.stripe.com; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta charset="UTF-8"><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SapoTweak - Licenza</title><link rel="icon" type="image/png" href="sapotweak.png?v=3"><style>
     :root {
       color-scheme: dark;
-      --bg: #090814;
-      --panel: rgba(18, 16, 34, 0.94);
+      --bg: #0d0d0d;
+      --panel: rgba(24, 24, 24, 0.94);
       --border: rgba(255,255,255,.10);
-      --text: #f7f4ff;
-      --muted: #beb8d5;
-      --accent: #8b5cf6;
-      --accent-2: #5b3df5;
+      --text: #f5f5f5;
+      --muted: #bfbfbf;
+      --accent: #a2a2a2;
+      --accent-2: #939393;
       --success: #3ea6ff;
     }
     * { box-sizing: border-box; }
@@ -20,8 +20,8 @@
       font-family: Inter, "Segoe UI", Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at top, rgba(139,92,246,.28), transparent 34%),
-        linear-gradient(180deg, #090814 0%, #05040b 100%);
+        radial-gradient(circle at top, rgba(162, 162, 162,.28), transparent 34%),
+        linear-gradient(180deg, #0d0d0d 0%, #070707 100%);
     }
     .shell {
       width: min(640px, 100%);
@@ -62,7 +62,7 @@
       margin: 24px 0 16px;
       padding: 18px;
       border-radius: 18px;
-      border: 1px solid rgba(139,92,246,.28);
+      border: 1px solid rgba(162, 162, 162,.28);
       background: rgba(255,255,255,.04);
       text-align: center;
       font-size: clamp(26px, 5vw, 34px);
@@ -95,8 +95,8 @@
       outline: none;
     }
     .email-gate input:focus {
-      border-color: rgba(139,92,246,.62);
-      box-shadow: 0 0 0 4px rgba(139,92,246,.14);
+      border-color: rgba(162, 162, 162,.62);
+      box-shadow: 0 0 0 4px rgba(162, 162, 162,.14);
     }
     .actions {
       display: grid;
@@ -117,7 +117,7 @@
       cursor: pointer;
       color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 16px 44px rgba(91,61,245,.24);
+      box-shadow: 0 16px 44px rgba(147, 147, 147,.24);
     }
     .btn.secondary {
       display: none;
@@ -141,11 +141,11 @@
       margin-top: 24px;
       padding-top: 18px;
       border-top: 1px solid rgba(255,255,255,.08);
-      color: #a9a2c0;
+      color: #aaaaaa;
       font-size: 13px;
       line-height: 1.6;
     }
-  </style><link rel="stylesheet" href="halloween.css"><script src="halloween.js" defer></script><link rel="stylesheet" href="christmas.css"><script src="christmas.js" defer></script><script>(()=>{const p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script></head><body><main class="shell"><a class="brand" href="/"><img src="sapotweak.png" alt="SapoTweak"><span>SapoTweak</span></a><h1 id="successTitle">Pagamento completato</h1><p id="successLead">La tua licenza beta viene preparata automaticamente. Inserisci l'email usata nel pagamento per mostrare la key, poi scarica l'app e attivala al primo avvio.</p><div id="keyBox" class="key-box"></div><div id="emailGate" class="email-gate"><div id="paymentRefGate" class="email-gate" style="display:none; margin:0;"><label id="paymentRefLabel" for="paymentReference">ID fattura o checkout</label><input id="paymentReference" type="text" autocomplete="off" placeholder="in_... oppure cs_..."></div><label id="emailLabel" for="paymentEmail">Email pagamento</label><input id="paymentEmail" type="email" autocomplete="email" inputmode="email" placeholder="email@example.com"><button id="lookupBtn" class="btn" type="button">Mostra key</button></div><div class="actions"><button id="copyBtn" class="btn" type="button" style="display:none;">Copia key</button><a id="downloadBtn" class="btn secondary" href="https://github.com/SapoCfg/sapotweak/releases/latest/download/SapoTweak-Setup.exe">Scarica SapoTweak per Windows</a><a id="supportBtn" class="btn ghost" href="/support">Supporto e recupero key</a></div><div id="status" class="status">Inserisci l'email del pagamento per recuperare la licenza.</div><div class="meta"><span id="metaLine1">Durante la beta alcune parti dell'app possono ricevere fix rapidi.</span><span id="metaLine2">Se la key non compare entro un minuto, scrivi a</span><a href="mailto:sapotweak@gmail.com" style="color:#d6c8ff;">sapotweak@gmail.com</a><span id="metaLine3">indicando l'email usata nel pagamento.</span></div></main><script>
+  </style><link rel="stylesheet" href="fluido.css"><script src="fluido.js" defer></script><link rel="stylesheet" href="halloween.css"><script src="halloween.js" defer></script><script>(()=>{const p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script></head><body><main class="shell"><a class="brand" href="/"><img src="sapotweak.png" alt="SapoTweak"><span>SapoTweak</span></a><h1 id="successTitle">Pagamento completato</h1><p id="successLead">La tua licenza beta viene preparata automaticamente. Inserisci l'email usata nel pagamento per mostrare la key, poi scarica l'app e attivala al primo avvio.</p><div id="keyBox" class="key-box"></div><div id="emailGate" class="email-gate"><div id="paymentRefGate" class="email-gate" style="display:none; margin:0;"><label id="paymentRefLabel" for="paymentReference">ID fattura o checkout</label><input id="paymentReference" type="text" autocomplete="off" placeholder="in_... oppure cs_..."></div><label id="emailLabel" for="paymentEmail">Email pagamento</label><input id="paymentEmail" type="email" autocomplete="email" inputmode="email" placeholder="email@example.com"><button id="lookupBtn" class="btn" type="button">Mostra key</button></div><div class="actions"><button id="copyBtn" class="btn" type="button" style="display:none;">Copia key</button><a id="downloadBtn" class="btn secondary" href="https://github.com/SapoCfg/sapotweak/releases/latest/download/SapoTweak-Setup.exe">Scarica SapoTweak per Windows</a><a id="supportBtn" class="btn ghost" href="/support">Supporto e recupero key</a></div><div id="status" class="status">Inserisci l'email del pagamento per recuperare la licenza.</div><div class="meta"><span id="metaLine1">Durante la beta alcune parti dell'app possono ricevere fix rapidi.</span> <span id="metaLine2">Se la key non compare entro un minuto, scrivi a</span> <a href="mailto:sapotweak@gmail.com" style="color:#dadada;">sapotweak@gmail.com</a> <span id="metaLine3">indicando l'email usata nel pagamento.</span></div></main><script>
     const params = new URLSearchParams(window.location.search);
     const sessionId = params.get("session_id") || "";
     const workerBase = "https://license.salvocan05.workers.dev";

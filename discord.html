@@ -2,46 +2,46 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SapoTweak | Ruolo Discord</title>
 <meta name="description" content="Collega la tua licenza SapoTweak a Discord e ricevi il ruolo Customer nel server ufficiale.">
-<link rel="icon" href="sapotweakpng.png">
+<link rel="icon" href="sapotweakpng.png?v=3">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');
-  :root { color-scheme: dark; --text: #faf7ff; --muted: #aba3c3; --line: rgba(167,139,250,.28); --accent: #8b5cf6; }
+  :root { color-scheme: dark; --text: #f8f8f8; --muted: #acacac; --line: rgba(187, 187, 187,.28); --accent: #a2a2a2; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; font-family: "Sora", "Segoe UI", sans-serif; color: var(--text);
-    background: radial-gradient(circle at 50% -10%, #2a1550 0, #0a0614 55%, #040308 100%); }
-  .card { width: 100%; max-width: 480px; padding: 34px 28px 28px; border-radius: 26px; background: rgba(16,11,30,.82); border: 1px solid var(--line);
-    box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 80px rgba(139,92,246,.15); text-align: center; }
-  .logo { width: 64px; height: 64px; margin: 0 auto 16px; display: block; filter: drop-shadow(0 0 18px rgba(168,85,247,.6)); }
-  .kicker { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #c084fc; }
+    background: radial-gradient(circle at 50% -10%, #303030 0, #0c0c0c 55%, #050505 100%); }
+  .card { width: 100%; max-width: 480px; padding: 34px 28px 28px; border-radius: 26px; background: rgba(20, 20, 20,.82); border: 1px solid var(--line);
+    box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 80px rgba(162, 162, 162,.15); text-align: center; }
+  .logo { width: 64px; height: 64px; margin: 0 auto 16px; display: block; filter: drop-shadow(0 0 18px rgba(159, 159, 159,.6)); }
+  .kicker { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #b8b8b8; }
   h1 { margin: 10px 0 10px; font-size: 26px; line-height: 1.15; }
   p { margin: 0 0 22px; color: var(--muted); line-height: 1.6; font-size: 14px; }
   label { display: block; text-align: left; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
-  input { width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(5,3,12,.75); color: var(--text);
+  input { width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(7, 7, 7,.75); color: var(--text);
     font: 600 14px/1 Consolas, "Cascadia Mono", monospace; letter-spacing: .03em; outline: none; transition: border-color .2s, box-shadow .2s; }
-  input:focus { border-color: #a855f7; box-shadow: 0 0 0 4px rgba(139,92,246,.22); }
+  input:focus { border-color: #9f9f9f; box-shadow: 0 0 0 4px rgba(162, 162, 162,.22); }
   button { width: 100%; height: 52px; margin-top: 14px; border: 0; border-radius: 14px; cursor: pointer; color: #fff; font: 800 14px "Sora", sans-serif; letter-spacing: .04em;
-    background: linear-gradient(135deg, #a78bfa, #8b5cf6 45%, #c026d3); box-shadow: 0 14px 40px -12px rgba(168,85,247,.8); transition: transform .2s, filter .2s; }
+    background: linear-gradient(135deg, #bbbbbb, #a2a2a2 45%, #787878); box-shadow: 0 14px 40px -12px rgba(159, 159, 159,.8); transition: transform .2s, filter .2s; }
   button:hover { transform: translateY(-1px); filter: brightness(1.08); }
   button:disabled { opacity: .7; cursor: progress; transform: none; }
   .msg { min-height: 22px; margin-top: 14px; font-size: 13px; }
   .msg.err { color: #fda4af; } .msg.ok { color: #86efac; }
-  .steps { margin: 24px 0 0; padding: 16px 18px; border-radius: 16px; background: rgba(139,92,246,.07); border: 1px solid rgba(167,139,250,.14); text-align: left; }
+  .steps { margin: 24px 0 0; padding: 16px 18px; border-radius: 16px; background: rgba(162, 162, 162,.07); border: 1px solid rgba(187, 187, 187,.14); text-align: left; }
   .steps li { color: var(--muted); font-size: 13px; line-height: 1.55; margin: 4px 0; }
   .perks { margin: 24px 0 0; padding: 20px 18px 16px; border-radius: 18px; text-align: left;
-    background: linear-gradient(145deg, rgba(139,92,246,.16), rgba(192,38,211,.07)); border: 1px solid rgba(192,132,252,.32); }
+    background: linear-gradient(145deg, rgba(162, 162, 162,.16), rgba(120, 120, 120,.07)); border: 1px solid rgba(184, 184, 184,.32); }
   .perks h2 { margin: 0 0 12px; font-size: 15px; letter-spacing: .01em; }
   .perks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .perks li { display: flex; gap: 12px; align-items: flex-start; }
-  .perks .ic { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(8,5,18,.6); border: 1px solid rgba(167,139,250,.25); font-size: 16px; }
+  .perks .ic { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(11, 11, 11,.6); border: 1px solid rgba(187, 187, 187,.25); font-size: 16px; }
   .perks b { display: block; font-size: 13.5px; margin-bottom: 2px; }
   .perks li span:not(.ic) { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
   .perks-note { margin: 12px 0 0; font-size: 11.5px; color: var(--muted); }
   .lang { margin-top: 18px; font-size: 12px; } .lang button { all: unset; cursor: pointer; color: var(--muted); margin: 0 6px; } .lang button.on { color: #fff; font-weight: 700; }
   .back { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 12px; text-decoration: none; }
-</style><link rel="stylesheet" href="halloween.css"><script src="halloween.js" defer></script><link rel="stylesheet" href="christmas.css"><script src="christmas.js" defer></script><script>(()=>{const p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script></head>
+</style><link rel="stylesheet" href="fluido.css"><script src="fluido.js" defer></script><link rel="stylesheet" href="halloween.css"><script src="halloween.js" defer></script><script>(()=>{const p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script></head>
 <body>
   <main class="card">
-    <img class="logo" src="sapotweakpng.png" alt="SapoTweak">
+    <img class="logo" src="sapotweakpng.png?v=3" alt="SapoTweak">
     <div class="kicker" data-t="kicker">Discord</div>
     <h1 data-t="title">Ottieni il ruolo Customer</h1>
     <p data-t="lead">Inserisci la tua key SapoTweak e accedi con Discord: entrerai nel server ufficiale con il ruolo riservato ai clienti.</p>

@@ -9,15 +9,15 @@
 
     :root {
       color-scheme: dark;
-      --bg-0: #05050a;
-      --bg-1: #0b0813;
-      --surface: rgba(16, 12, 27, 0.9);
-      --surface-2: rgba(22, 17, 38, 0.96);
+      --bg-0: #070707;
+      --bg-1: #0d0d0d;
+      --surface: rgba(19, 19, 19, 0.9);
+      --surface-2: rgba(26, 26, 26, 0.96);
       --line: rgba(255,255,255,0.08);
-      --text: #fbf6ff;
-      --muted: #c2b8d8;
-      --accent: #8b5cf6;
-      --accent-2: #d8b4fe;
+      --text: #f8f8f8;
+      --muted: #c0c0c0;
+      --accent: #a2a2a2;
+      --accent-2: #d0d0d0;
       --success: #34d399;
     }
     * { box-sizing: border-box; }
@@ -28,8 +28,8 @@
       font-family: "Sora", "Segoe UI", sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 14% 10%, rgba(139,92,246,0.22), transparent 0 22%),
-        radial-gradient(circle at 82% 12%, rgba(216,180,254,0.11), transparent 0 24%),
+        radial-gradient(circle at 14% 10%, rgba(162, 162, 162,0.22), transparent 0 22%),
+        radial-gradient(circle at 82% 12%, rgba(208, 208, 208,0.11), transparent 0 24%),
         linear-gradient(180deg, var(--bg-0), var(--bg-1));
     }
     .wrap {
@@ -40,7 +40,7 @@
     .panel, .accordion-item, .mode-card {
       border: 1px solid var(--line);
       border-radius: 30px;
-      background: linear-gradient(180deg, var(--surface), rgba(8,8,14,0.98));
+      background: linear-gradient(180deg, var(--surface), rgba(11, 11, 11,0.98));
       box-shadow: 0 28px 110px rgba(0,0,0,0.30);
       backdrop-filter: blur(16px);
     }
@@ -57,9 +57,9 @@
       gap: 8px;
       padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(192,132,252,0.24);
-      background: rgba(139,92,246,0.12);
-      color: #efe3ff;
+      border: 1px solid rgba(184, 184, 184,0.24);
+      background: rgba(162, 162, 162,0.12);
+      color: #e8e8e8;
       font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.14em;
@@ -71,7 +71,7 @@
       height: 7px;
       border-radius: 999px;
       background: var(--accent-2);
-      box-shadow: 0 0 18px rgba(216,180,254,0.84);
+      box-shadow: 0 0 18px rgba(208, 208, 208,0.84);
     }
     h1 {
       margin: 0;
@@ -80,7 +80,7 @@
       letter-spacing: -0.06em;
     }
     h1 span {
-      background: linear-gradient(180deg, #ffffff 0%, #e9dcff 42%, #b56cff 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e4 42%, #aeaeae 100%);
       -webkit-background-clip: text;
       color: transparent;
     }
@@ -110,13 +110,13 @@
     }
     .mode-card.aggressive::before {
       background:
-        radial-gradient(circle at top right, rgba(139,92,246,0.18), transparent 32%),
-        linear-gradient(135deg, rgba(124,58,237,0.10), transparent 46%);
+        radial-gradient(circle at top right, rgba(162, 162, 162,0.18), transparent 32%),
+        linear-gradient(135deg, rgba(142, 142, 142,0.10), transparent 46%);
     }
     .mode-card.clean::before {
       background:
         linear-gradient(180deg, rgba(255,255,255,0.03), transparent 26%),
-        radial-gradient(circle at top left, rgba(216,180,254,0.08), transparent 28%);
+        radial-gradient(circle at top left, rgba(208, 208, 208,0.08), transparent 28%);
     }
     .mode-card h2 {
       margin: 14px 0 10px;
@@ -212,7 +212,7 @@
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.10);
       background: rgba(255,255,255,0.04);
-      color: #e9deff;
+      color: #e5e5e5;
       font-size: 12px;
       font-weight: 800;
     }
@@ -225,7 +225,7 @@
     .plus {
       font-size: 28px;
       line-height: 1;
-      color: #cbbaff;
+      color: #d4d4d4;
     }
     .accordion-content {
       display: none;
@@ -252,7 +252,7 @@
     .note-block h3 {
       margin: 0 0 10px;
       font-size: 16px;
-      color: #efe8ff;
+      color: #ebebeb;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
@@ -283,12 +283,12 @@
       .trigger-right { justify-content: flex-start; }
     }
   </style>
-<link rel="stylesheet" href="halloween.css"><script src="halloween.js" defer></script><link rel="stylesheet" href="christmas.css"><script src="christmas.js" defer></script><script>(()=>{const p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script></head>
+<link rel="stylesheet" href="fluido.css"><script src="fluido.js" defer></script><link rel="stylesheet" href="halloween.css"><script src="halloween.js" defer></script><script>(()=>{const p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script></head>
 <body>
   <main class="wrap">
     <section class="panel hero">
       <span class="tag">Patch notes</span>
-      <h1>SapoTweak <span>2.0</span></h1>
+      <h1>SapoTweak <span>3.0</span></h1>
       <p>Tutte le novità di SapoTweak, versione per versione. All SapoTweak updates, version by version. Todas las novedades de SapoTweak, versión por versión.</p>
     </section>
 
@@ -304,10 +304,59 @@
         <article class="accordion-item open">
           <button class="accordion-trigger" type="button">
             <div class="trigger-main">
-              <strong>SapoTweak 2.0</strong>
+              <strong>SapoTweak 3.0</strong>
             </div>
             <div class="trigger-right">
               <span class="badge latest">Latest update</span>
+              <span class="badge">December 26, 2026</span>
+              <span class="plus">+</span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="note-grid">
+              <div class="note-block">
+                <h3>Italiano</h3>
+                <ul>
+                  <li>Design completamente nuovo "Fluido": bianco, nero e grigio, animazioni morbide e nuova icona.</li>
+                  <li>Nuova barra di navigazione in basso, dashboard a riquadri con grafici CPU, GPU e RAM in tempo reale e livello di ottimizzazione.</li>
+                  <li>Nuovo caricamento animato con percentuale durante l'applicazione dei tweak.</li>
+                  <li>Applica tutto più comodo: scegli cosa tenere acceso (clip NVIDIA, Bluetooth, stampante, Xbox, webcam) e quali app aperte chiudere.</li>
+                  <li>Nuovi controlli: app fuori dall'avvio, Gaming Services solo su richiesta, avviso se la RAM non lavora alla sua velocità.</li>
+                  <li>Tutto quello che c'era nella 2.0 resta: ottimizzazioni con backup, profili giochi, ripristino in un clic.</li>
+                </ul>
+              </div>
+              <div class="note-block">
+                <h3>English</h3>
+                <ul>
+                  <li>Brand-new "Fluid" design: white, black and grey, smooth animations and a new icon.</li>
+                  <li>New bottom navigation dock, tile dashboard with live CPU, GPU and RAM charts and optimization level.</li>
+                  <li>New animated loader with percentage while tweaks are applied.</li>
+                  <li>Easier Apply all: choose what to keep on (NVIDIA clips, Bluetooth, printer, Xbox, webcam) and which open apps to close.</li>
+                  <li>New controls: apps out of startup, Gaming Services only on demand, a warning when RAM is not running at its rated speed.</li>
+                  <li>Everything from 2.0 stays: optimizations with backup, game profiles, one-click restore.</li>
+                </ul>
+              </div>
+              <div class="note-block">
+                <h3>Español</h3>
+                <ul>
+                  <li>Diseño totalmente nuevo "Fluido": blanco, negro y gris, animaciones suaves y nuevo icono.</li>
+                  <li>Nueva barra de navegación inferior, panel en mosaico con gráficos de CPU, GPU y RAM en tiempo real y nivel de optimización.</li>
+                  <li>Nueva carga animada con porcentaje mientras se aplican los ajustes.</li>
+                  <li>Aplicar todo más cómodo: elige qué mantener activo (clips NVIDIA, Bluetooth, impresora, Xbox, webcam) y qué apps abiertas cerrar.</li>
+                  <li>Nuevos controles: apps fuera del inicio, Gaming Services solo bajo demanda, aviso si la RAM no funciona a su velocidad.</li>
+                  <li>Todo lo de la 2.0 se mantiene: optimizaciones con copia de seguridad, perfiles de juegos, restauración en un clic.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="accordion-item">
+          <button class="accordion-trigger" type="button">
+            <div class="trigger-main">
+              <strong>SapoTweak 2.0</strong>
+            </div>
+            <div class="trigger-right">
               <span class="badge">October 3, 2026</span>
               <span class="plus">+</span>
             </div>

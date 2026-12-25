@@ -1,0 +1,177 @@
+/* =====================================================================================
+   STILE "FLUIDO" (dic 2026): stesso look dell'app SapoTweak 3.0.
+   Bianco, nero e grigio; riquadri arrotondati, pulsanti a pillola, luce che segue il mouse.
+   Va caricato dopo lo stile della pagina e prima di christmas.css (cosi il tema di Natale resta sopra).
+   Le animazioni sono in fluido.js.
+   ===================================================================================== */
+:root {
+  --bg: #0b0b0c; --bg-soft: #121213; --panel: rgba(24, 24, 26, .86); --panel-solid: #161617;
+  --line: rgba(255, 255, 255, .08); --line-strong: rgba(255, 255, 255, .15); --border: rgba(255, 255, 255, .1);
+  --text: #f5f5f5; --muted: #a3a3a3;
+  --blue: #e6e6e6; --blue-bright: #f5f5f5; --cyan: #bdbdbd; --violet: #9a9a9a; --green: #f5f5f5; --accent: #e6e6e6;
+  --fl-card: linear-gradient(160deg, #1c1c1e, #141415);
+  --fl-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --fl-ease: cubic-bezier(.22, 1, .36, 1);
+  --radius: 28px;
+}
+html { background: #0b0b0c; }
+body {
+  background:
+    radial-gradient(760px circle at var(--gx, 50%) var(--gy, 12%), rgba(255, 255, 255, .055), transparent 60%),
+    radial-gradient(1300px 620px at 50% -14%, #222224, transparent 70%),
+    #0b0b0c !important;
+}
+body::after { display: none; }
+::selection { background: rgba(255, 255, 255, .28); color: #fff; }
+
+/* Testo con sfumatura argento (come nell'app) */
+h1 .accent, .section-heading h2 span, .resolution-copy h2 span, .product-bridge-head h2 span, .grad, .accent-text {
+  background: linear-gradient(180deg, #ffffff 20%, #8f8f8f);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important; text-shadow: none !important;
+}
+h1 .outline { -webkit-text-stroke: 1px rgba(255, 255, 255, .55); }
+.eyebrow, .section-kicker, .kicker, .section-tag { color: #cfcfcf !important; }
+.eyebrow::before, .section-kicker::before { box-shadow: none; opacity: .5; }
+
+/* ---------------- Barra in alto: pillola di vetro flottante, come il dock dell'app ---------------- */
+.topbar, header.nav, .nav.wrap {
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 26px !important;
+  background: rgba(30, 30, 32, .66) !important;
+  backdrop-filter: blur(24px) saturate(1.4) !important;
+  box-shadow: 0 24px 60px -22px #000, inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+}
+.brand img, .logo, .brand-logo { filter: drop-shadow(0 4px 14px rgba(255, 255, 255, .18)) !important; }
+.brand b { color: #fff; }
+.brand span { color: #a8a8a8; }
+.nav-links a, .nav-link { border-radius: 99px; transition: color .25s, background .35s var(--fl-ease); }
+.nav-links a { padding: 10px 12px; letter-spacing: .06em; }
+.nav-links { gap: clamp(2px, .6vw, 10px) !important; }
+.topbar .cta, .nav-actions .cta { white-space: nowrap; padding: 0 20px !important; }
+.nav-links a::after { display: none; }
+.nav-links a:hover, .nav-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.language-switch { border: 0 !important; border-radius: 99px !important; background: rgba(255, 255, 255, .07) !important; }
+.language-switch button { border-radius: 99px !important; transition: background .35s var(--fl-spring), color .3s; }
+.language-switch button[aria-pressed="true"], .language-switch button.active { background: #f5f5f5 !important; color: #0b0b0c !important; box-shadow: none !important; }
+.product-switch { border-radius: 99px !important; border-color: rgba(255, 255, 255, .1) !important; background: rgba(255, 255, 255, .06) !important; }
+.product-switch .ps-thumb { border-radius: 99px !important; }
+.product-switch[data-attivo="sapotweak"] .ps-thumb { background: #f5f5f5 !important; box-shadow: 0 6px 18px -6px rgba(255, 255, 255, .5) !important; }
+.product-switch[data-attivo="sapotweak"] [data-product="sapotweak"] { color: #0b0b0c !important; }
+.product-switch[data-attivo="sapotweak"] [data-product="sapotweak"] img { filter: brightness(.12); }
+.product-switch .ps-item { border-radius: 99px; }
+
+/* ---------------- Pulsanti: pillole; il principale bianco con testo nero ---------------- */
+.cta:not(section):not(div), a.btn, button.btn, .btn.primary, .plan-cta, .btn-primary, .cta-btn {
+  border-radius: 99px !important;
+  transition: transform .45s var(--fl-spring), box-shadow .35s, background .3s, color .3s !important;
+}
+a.cta:not(.secondary), button.cta:not(.secondary), .btn.primary, .btn-primary, .plan-cta, a.btn:not(.ghost):not(.secondary) {
+  background: #f5f5f5 !important; color: #0b0b0c !important; border: 0 !important;
+  box-shadow: 0 14px 34px -12px rgba(255, 255, 255, .45) !important;
+}
+a.cta:not(.secondary):hover, button.cta:not(.secondary):hover, .btn.primary:hover, .plan-cta:hover, a.btn:not(.ghost):not(.secondary):hover {
+  background: #fff !important; box-shadow: 0 18px 44px -10px rgba(255, 255, 255, .6) !important;
+}
+.plan-cta > small, .plan-cta small { color: rgba(0, 0, 0, .6) !important; }
+.cta.secondary, .btn.secondary, .btn.ghost, .secondary.btn {
+  background: rgba(255, 255, 255, .07) !important; color: #f5f5f5 !important; border: 0 !important; box-shadow: none !important;
+}
+.cta.secondary:hover, .btn.secondary:hover, .btn.ghost:hover { background: rgba(255, 255, 255, .13) !important; }
+a.cta:active, .btn:active, .plan-cta:active { transform: scale(.95) !important; }
+
+/* ---------------- Riquadri: grandi angoli, gradiente scuro, luce del mouse ---------------- */
+.price-card, .step, .product-bridge-shell, .product-bridge-card, .benchmark-shell, .gain-card, .resolution-shell,
+.review-card, .faq details, .faq-item, .accordion-item, .card, .plan, .trust-card, .terms-card, .support-choice, .note-block,
+.app-media, .intro-player, .resolution-video-frame, .benchmark-disclaimer, .tip, .panel, .status, .key-box {
+  border-radius: var(--fl-r, 26px) !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  background-color: transparent;
+}
+.price-card, .step, .product-bridge-shell, .benchmark-shell, .resolution-shell, .review-card, .card, .plan, .trust-card,
+.terms-card, .support-choice, .accordion-item, .faq-item, .tip, .panel, .key-box {
+  background: var(--fl-card) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 30px 70px -40px #000 !important;
+  position: relative;
+}
+.product-bridge-card, .gain-card { background: rgba(255, 255, 255, .035) !important; --fl-r: 20px; }
+.fl-glare::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .08), transparent 45%);
+  opacity: 0; transition: opacity .4s;
+}
+.fl-glare:hover::after { opacity: 1; }
+.fl-tilt { transition: transform .55s var(--fl-ease), box-shadow .5s; will-change: transform; }
+.fl-tilt.fl-tilting { transition: transform .12s linear, box-shadow .5s; }
+.step::after { color: rgba(255, 255, 255, .045) !important; }
+.step-number, .app-list i, .avatar { border-color: rgba(255, 255, 255, .14) !important; color: #fff !important; background: rgba(255, 255, 255, .06) !important; }
+.step-number { border-radius: 14px !important; }
+.price-card.featured, .plan.primary, .plan.featured {
+  background: radial-gradient(420px 260px at 85% 0%, rgba(255, 255, 255, .1), transparent 70%), linear-gradient(160deg, #262628, #161617) !important;
+  border-color: rgba(255, 255, 255, .2) !important;
+  box-shadow: 0 40px 90px -40px rgba(255, 255, 255, .22), inset 0 1px 0 rgba(255, 255, 255, .1) !important;
+}
+.price-card.featured::before { background: #f5f5f5 !important; color: #0b0b0c !important; }
+.price-card small, .stars { color: #d9d9d9 !important; }
+.price-card li::before, .benchmark-method span::before { color: #fff !important; }
+.benchmark-method span { border-radius: 99px !important; background: rgba(255, 255, 255, .05) !important; border-color: transparent !important; }
+.hero-proof span::before, .resolution-point::before, .resolution-video-badge::before { background: #fff !important; box-shadow: 0 0 10px rgba(255, 255, 255, .7) !important; }
+.app-media::before { color: #fff !important; border-radius: 99px !important; }
+.app-performance-bar { border-radius: 20px !important; }
+.app-performance-bar strong, .app-list i { color: #fff !important; }
+.app-performance-line span { background: linear-gradient(90deg, #8a8a8a, #fff) !important; }
+.review-arrow { border-radius: 99px !important; border: 0 !important; background: rgba(255, 255, 255, .08) !important; color: #fff !important; transition: transform .45s var(--fl-spring), background .3s !important; }
+.review-arrow:hover { background: rgba(255, 255, 255, .15) !important; transform: scale(1.08) !important; }
+.reviews-viewport { filter: none !important; }
+.game-tab { border-radius: 99px !important; }
+.video-wrap, .resolution-video-frame video, .app-media video, .intro-player video { border-radius: 18px !important; }
+.side-labels span { border-radius: 99px !important; }
+.side-labels .after { background: rgba(245, 245, 245, .94) !important; color: #0b0b0c !important; }
+.fullscreen-video-button { border-radius: 99px !important; }
+.bar { background: rgba(255, 255, 255, .07) !important; }
+.bar .before { background: #4a4a4c !important; }
+footer { border-top-color: rgba(255, 255, 255, .06) !important; }
+
+/* Campi di testo e selettori */
+input[type="text"], input[type="email"], input:not([type]), textarea, select, .field input, .field textarea, .lang, .lang-select {
+  border-radius: 16px !important; border-color: rgba(255, 255, 255, .1) !important; background: rgba(255, 255, 255, .05) !important;
+}
+input:focus, textarea:focus, select:focus { outline: none !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35) !important; }
+
+/* ---------------- Comparsa dei riquadri con rimbalzo (sostituisce il vecchio "reveal") ---------------- */
+html.fl-js .reveal { opacity: 0; transform: translateY(34px) scale(.97); transition: opacity .8s var(--fl-ease), transform 1s var(--fl-spring); transition-delay: var(--fl-d, 0ms); }
+html.fl-js .reveal.visible, html.fl-js .reveal.fl-in { opacity: 1; transform: none; }
+html.fl-js .fl-pop { opacity: 0; transform: translateY(28px) scale(.96); transition: opacity .8s var(--fl-ease), transform 1s var(--fl-spring); transition-delay: var(--fl-d, 0ms); }
+html.fl-js .fl-pop.fl-in { opacity: 1; transform: none; }
+
+/* Particelle dei pulsanti */
+.fl-particle { position: fixed; z-index: 9999; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; pointer-events: none; box-shadow: 0 0 8px rgba(255, 255, 255, .8); }
+
+/* Barra di avanzamento della lettura in alto */
+.fl-progress { position: fixed; left: 0; top: 0; z-index: 200; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--fl-p, 0)); background: linear-gradient(90deg, #6d6d6d, #fff); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.fl-js .reveal, html.fl-js .fl-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .fl-tilt { transform: none !important; }
+}
+
+/* Pagina Discord: pulsante principale bianco */
+button#go[type="submit"] { border-radius: 99px !important; background: #f5f5f5 !important; color: #0b0b0c !important; box-shadow: 0 14px 34px -12px rgba(255, 255, 255, .45) !important; transition: transform .45s var(--fl-spring), box-shadow .35s !important; }
+button#go[type="submit"]:hover { background: #fff !important; filter: none !important; }
+
+/* Telefono: barra in alto meno arrotondata per stare nello spazio */
+@media (max-width: 720px) { .topbar, header.nav, .nav.wrap { border-radius: 20px !important; } }
+@media (max-width: 560px) {
+  .topbar .brand span, .topbar .brand b { display: none; }
+  .nav-links a { padding: 8px 8px; font-size: 11px; }
+  .topbar { gap: 10px !important; padding: 8px 10px !important; }
+  .topbar .cta { padding: 0 12px !important; min-height: 36px; font-size: 10.5px; }
+  .topbar .language-switch button { min-width: 28px !important; padding: 0 5px !important; }
+}
+
+/* Schermi medi: il menu va sotto, su una riga sua, cosi nessuna voce viene tagliata */
+@media (min-width: 881px) and (max-width: 1240px) {
+  .topbar:has(.nav-links) { grid-template-columns: auto 1fr; row-gap: 6px; }
+  .topbar .nav-links { grid-column: 1 / -1; order: 3; justify-content: center; padding-top: 6px; border-top: 1px solid var(--line); }
+  .topbar .nav-links a { white-space: nowrap; }
+  .topbar .nav-actions { justify-content: flex-end; }
+}
